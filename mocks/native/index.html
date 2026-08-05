@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labor.fun | OS</title>
+<style>
+:root {
+  --neon: #39FF14;
+  --charcoal: #121212;
+  --border: 3px solid var(--neon);
+}
+body {
+  background: var(--charcoal);
+  color: var(--neon);
+  font-family: 'Courier New', Courier, monospace;
+  margin: 0;
+  padding: 20px;
+  text-transform: uppercase;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+header {
+  grid-column: span 2;
+  border: var(--border);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.panel {
+  border: var(--border);
+  padding: 20px;
+  position: relative;
+}
+.status-item {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--neon);
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+}
+.token-zone {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.token {
+  width: 40px;
+  height: 40px;
+  border: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  font-weight: bold;
+  background: var(--charcoal);
+}
+.bucket {
+  width: 100%;
+  height: 120px;
+  border: var(--border);
+  border-style: dashed;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.bucket.over {
+  background: #224411;
+}
+.glitch {
+  animation: blink 1s infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Labor.fun: The Operating System for Intentional Co-living Labs.</h1>
+  <p class="glitch">[ SYSTEM STATUS: ACTIVE // PROTOCOL: LABOR_FUN ]</p>
+</header>
+
+<div class="grid">
+  <div class="panel">
+    <h2>Lab Status</h2>
+    <div class="status-item"><span>Energy Grid</span> <span>88%</span></div>
+    <div class="status-item"><span>Social Cohesion</span> <span>HIGH</span></div>
+    <div class="status-item"><span>Active Sprints</span> <span>04</span></div>
+    <div class="status-item"><span>Shared Equity</span> <span>1,240 LBR</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>Contribution Ledger</h2>
+    <p>Drag token to allocate labor:</p>
+    <div class="token-zone" id="wallet">
+      <div class="token" draggable="true" id="t1">L</div>
+      <div class="token" draggable="true" id="t2">L</div>
+      <div class="token" draggable="true" id="t3">L</div>
+    </div>
+    <div class="bucket" id="goal">
+      DROP LABOR TOKEN HERE: [GOAL: GARDEN_BUILD]
+    </div>
+  </div>
+</div>
+
+<script>
+  const tokens = document.querySelectorAll('.token');
+  const bucket = document.getElementById('goal');
+
+  tokens.forEach(t => {
+    t.addEventListener('dragstart', (e) => e.dataTransfer.setData('text', e.target.id));
+  });
+
+  bucket.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    bucket.classList.add('over');
+  });
+
+  bucket.addEventListener('dragleave', () => bucket.classList.remove('over'));
+
+  bucket.addEventListener('drop', (e) => {
+    e.preventDefault();
+    bucket.classList.remove('over');
+    const id = e.dataTransfer.getData('text');
+    const token = document.getElementById(id);
+    token.style.visibility = 'hidden';
+    bucket.innerText = 'LABOR ALLOCATED: +1 LBR';
+    setTimeout(() => {
+      bucket.innerText = 'DROP LABOR TOKEN HERE: [GOAL: GARDEN_BUILD]';
+    }, 2000);
+  });
+</script>
+
+</body>
+</html>
